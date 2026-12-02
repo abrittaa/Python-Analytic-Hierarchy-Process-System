@@ -27,8 +27,28 @@ def calcular_pesos(matriz):
     pesos = np.mean(matriz_normalizada, axis = 1)
     return pesos
 
-matriz, criterios = gerar_matriz()
-print(pd.DataFrame(matriz, index= criterios, columns= criterios))
-
-pesos = calcular_pesos(matriz)
-print(pesos)
+def verificar_consistencia(matriz, pesos):
+    n = len(matriz)
+    RI = {
+        1: 0,
+        2: 0,
+        3: 0.58,
+        4: 0.90,
+        5: 1.12,
+        6: 1.24,
+        7: 1.32,
+        8: 1.41,
+        9: 1.45,
+        10: 1.49,
+    }
+    soma_ponderada = matriz @ pesos
+    lambda_maximo = np.mean(soma_ponderada / pesos)
+    if n > 2:
+        indice_consistencia = (lambda_maximo - n) / (n - 1)    
+        razao_consistencia = indice_consistencia / RI[n]
+        if razao_consistencia < 0.1:
+            return 'O padrão é consistente'
+        else:
+            return 'Seus valores não são consistentes e apresentam uma contradição'
+    else:
+        return 'Como o tamanho da matriz é menor que 2, ela não tem contraições portanto é consistente'
