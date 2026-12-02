@@ -11,14 +11,21 @@ def gerar_matriz():
     matriz = np.eye(len(n), len(n))
     for i in range(len(n)):
         for j in range(i + 1, len(n)):
-            valor_c = input(f'O quao importante {n[i]} é mais importante que {n[j]} em uma escala de 1 a 9? ')
-            if '/' in valor_c:
-                valor_c = valor_c.split('/')
-                valor_c = float(valor_c[0]) / float(valor_c[1])            
-            else:
-                valor_c = float(valor_c)    
-            matriz[i, j] = valor_c
-            matriz[j, i] = 1/valor_c
+            while True:
+                try:                    
+                    valor_c = input(f'O quao importante {n[i]} é mais importante que {n[j]} em uma escala de 1 a 9? ')
+                    if '/' in valor_c:
+                        valor_c = valor_c.split('/')
+                        valor_c = float(valor_c[0]) / float(valor_c[1])            
+                    else:
+                        valor_c = float(valor_c)
+                    if not (1/9 <= valor_c <= 9):
+                        raise ValueError
+                    matriz[i, j] = valor_c
+                    matriz[j, i] = 1/valor_c
+                    break
+                except (ValueError, ZeroDivisionError):
+                    print(f'Voce tentou uma divisão por zero, não inseriu um valor, ou não utilizou uma escala de 1 a 9, tente novamente' )
     return matriz, n
 
 def calcular_pesos(matriz):
