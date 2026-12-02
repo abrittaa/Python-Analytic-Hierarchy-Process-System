@@ -15,11 +15,13 @@ while True:
 
 lista_pesos_alternativas = []
 
+listas_alternativas = None
+
 for criterio in lista_criterios:
     print(f'Criterio: {criterio} ')
     while True:
     
-        matriz_alt, lista_criterios_alt = gerar_matriz(tipo = 'alternativas')
+        matriz_alt, listas_alternativas = gerar_matriz(tipo = 'alternativas', nomes = listas_alternativas)
 
         vetor_pesos_alt = calcular_pesos(matriz_alt)
 
@@ -34,5 +36,5 @@ matriz_alternativas = np.column_stack(lista_pesos_alternativas)
 
 pontuacoes = pontuacao_final(matriz_alternativas, vetor_pesos)
 
-for alternativa, nota in zip(lista_criterios_alt, pontuacoes):
+for alternativa, nota in zip(listas_alternativas, pontuacoes):
     print(f'{alternativa} ----- {nota:.2f} ')
