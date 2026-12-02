@@ -1,6 +1,6 @@
 import numpy as np
 
-def gerar_matriz(tipo = 'criterios', nomes = None):
+def gerar_matriz(tipo = 'criterios', nomes = None, criterio = None):
     n = []
     if nomes == None:
         while True:
@@ -23,8 +23,11 @@ def gerar_matriz(tipo = 'criterios', nomes = None):
     for i in range(len(n)):
         for j in range(i + 1, len(n)):
             while True:
-                try:                    
-                    valor_c = input(f'O quao importante {n[i]} é mais importante que {n[j]} em uma escala de 1 a 9? ')
+                try: 
+                    if tipo == 'criterios':                   
+                        valor_c = input(f'O quao {n[i]} é mais importante que {n[j]} em uma escala de 1 a 9? ')
+                    else:
+                        valor_c = input(f'No critério {criterio}, o quão preferível {n[i]} é em relação a {n[j]} em uma escala de 1 a 9? ')
                     if '/' in valor_c:
                         valor_c = valor_c.split('/')
                         valor_c = float(valor_c[0]) / float(valor_c[1])            
