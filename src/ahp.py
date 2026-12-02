@@ -20,3 +20,15 @@ def gerar_matriz():
             matriz[i, j] = valor_c
             matriz[j, i] = 1/valor_c
     return matriz, n
+
+def calcular_pesos(matriz):
+    soma_coluna = np.sum(matriz, axis=0)
+    matriz_normalizada = matriz / soma_coluna
+    pesos = np.mean(matriz_normalizada, axis = 1)
+    return pesos
+
+matriz, criterios = gerar_matriz()
+print(pd.DataFrame(matriz, index= criterios, columns= criterios))
+
+pesos = calcular_pesos(matriz)
+print(pesos)
