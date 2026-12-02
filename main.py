@@ -36,5 +36,5 @@ matriz_alternativas = np.column_stack(lista_pesos_alternativas)
 
 pontuacoes = pontuacao_final(matriz_alternativas, vetor_pesos)
 
-for alternativa, nota in zip(listas_alternativas, pontuacoes):
-    print(f'{alternativa} ----- {nota:.2f} ')
+for posicao, (alternativa, nota) in enumerate(sorted(zip(listas_alternativas, pontuacoes), key = lambda item: item[1], reverse = True), start = 1):
+    print(f'{posicao} ---- {alternativa} ----- {nota:.2f} ')
