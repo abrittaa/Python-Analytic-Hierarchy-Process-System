@@ -36,6 +36,8 @@ def calcular_pesos(matriz):
 
 def verificar_consistencia(matriz, pesos):
     n = len(matriz)
+    if n > 10:
+        raise ValueError(f'O metodo suporta até 10 criterios')
     RI = {
         1: 0,
         2: 0,
@@ -53,9 +55,6 @@ def verificar_consistencia(matriz, pesos):
     if n > 2:
         indice_consistencia = (lambda_maximo - n) / (n - 1)    
         razao_consistencia = indice_consistencia / RI[n]
-        if razao_consistencia < 0.1:
-            return 'O padrão é consistente'
-        else:
-            return 'Seus valores não são consistentes e apresentam uma contradição'
+        return razao_consistencia < 0.1, razao_consistencia
     else:
-        return 'Como o tamanho da matriz é menor que 2, ela não tem contraições portanto é consistente'
+        return True, 0.0
