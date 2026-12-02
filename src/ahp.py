@@ -1,13 +1,19 @@
 import numpy as np
-import pandas as pd
 
-def gerar_matriz():
+def gerar_matriz(tipo = 'criterios'):
     n = []
     while True:
-        crietrios = input('Digite seus critérios e digite 0 para continuar: ')
-        if crietrios == '0':
-            break
-        n.append(crietrios)
+        criterios = input(f'Digite seus {tipo} e digite 0 para continuar: ')
+        if criterios.strip() == '':
+            print(f'Você digitou varios espaços vazios. ')
+            continue
+        if criterios == '0':
+            if len(n) < 2:
+                print(f'Cadastre mais itens primeiro para que haja comparação. ')
+                continue
+            else:
+                break
+        n.append(criterios)
     matriz = np.eye(len(n), len(n))
     for i in range(len(n)):
         for j in range(i + 1, len(n)):
