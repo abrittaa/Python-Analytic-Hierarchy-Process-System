@@ -69,9 +69,3 @@ def verificar_consistencia(matriz, pesos):
 def pontuacao_final(matriz_alternativas, pesos_criterios):
     pontuacao = matriz_alternativas @ pesos_criterios
     return pontuacao
-    
-    
-    
-    
-    
-    pass
