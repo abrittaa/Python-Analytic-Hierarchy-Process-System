@@ -21,7 +21,7 @@ for criterio in lista_criterios:
     print(f'Criterio: {criterio} ')
     while True:
     
-        matriz_alt, listas_alternativas = gerar_matriz(tipo = 'alternativas', nomes = listas_alternativas)
+        matriz_alt, listas_alternativas = gerar_matriz(tipo = 'alternativas', nomes = listas_alternativas, criterio = criterio)
 
         vetor_pesos_alt = calcular_pesos(matriz_alt)
 
