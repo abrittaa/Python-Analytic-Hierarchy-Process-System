@@ -64,3 +64,14 @@ def verificar_consistencia(matriz, pesos):
         return razao_consistencia < 0.1, razao_consistencia
     else:
         return True, 0.0
+    
+
+def pontuacao_final(matriz_alternativas, pesos_criterios):
+    pontuacao = matriz_alternativas @ pesos_criterios
+    return pontuacao
+    
+    
+    
+    
+    
+    pass
